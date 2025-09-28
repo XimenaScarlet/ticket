@@ -1,0 +1,38 @@
+# Visual Studio / .NET
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+*.cache
+*.vs/
+
+# Logs
+*.log
+
+# Angular / Node
+node_modules/
+dist/
+tmp/
+npm-debug.log
+yarn-error.log
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+
+# Env files (JWT keys, secrets, etc.)
+*.env
