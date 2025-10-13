@@ -1,6 +1,8 @@
+<!-- src/app/components/tickets-list/tickets-list.component.html -->
+
 <header class="page-head">
   <h2>Soporte de Tickets</h2>
-  <a class="btn-primary" routerLink="/tickets/create">Crear nuevo ticket</a>
+  <a class="btn-primary" (click)="abrirModal()">Crear nuevo ticket</a>
 </header>
 
 <section class="filters">
@@ -9,124 +11,80 @@
   <button>Viaje Aéreo ▾</button>
 </section>
 
-<div class="layout">
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="brand">
-      <span class="logo">✉️</span>
-      <span class="name">Tickets</span>
-    </div>
+<!-- errores -->
+<p class="error" *ngIf="error()">{{ error() }}</p>
 
-<nav class="menu">
-  <a class="item" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-    <span class="icon">📨</span><span>Soporte</span>
-  </a>
-
-  <a class="item" routerLink="/viejos" routerLinkActive="active">
-    <span class="icon">🗂️</span><span>Viejos tickets</span>
-  </a>
-
-  <a class="item" routerLink="/agentes" routerLinkActive="active">
-    <span class="icon">👥</span><span>Agentes</span>
-  </a>
-
-  <a class="item" routerLink="/configuracion" routerLinkActive="active">
-    <span class="icon">⚙️</span><span>Configuración</span>
-  </a>
-
-  <button class="item" (click)="logout()" style="text-align:left; width:100%; background:transparent; border:0; cursor:pointer;">
-    <span class="icon">🚪</span><span>Cerrar sesión</span>
-  </button>
-</nav>
-
-
-  <!-- Main -->
-  <main class="main">
-    <header class="top">
-      <div>
-        <h1>Soporte de Tickets</h1>
-        <p class="muted">Cuando los clientes tienen problemas, abren tickets de soporte.</p>
-      </div>
-
-      <div class="actions">
-        <div class="search">
-          <input placeholder="Buscar" />
+<!-- ===== contenido ===== -->
+<ng-container *ngIf="!loading()">
+  <!-- Lista con datos -->
+  <div *ngIf="tickets()?.length; else emptyState" class="columns">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Historial de Soporte</h3>
+          <p class="muted">Aquí está tu historial más reciente</p>
         </div>
-        <button class="chip">$ 1,120</button>
-        <button class="chip">Viaje Aéreo ▾</button>
+        <button class="ghost">Exportar ⤓</button>
       </div>
-    </header>
 
-    <!-- Botón para abrir modal de nuevo ticket -->
-    <div style="margin-bottom: 1rem;">
-      <button class="btn" (click)="abrirModal()">Crear nuevo ticket</button>
-    </div>
+      <div class="table">
+        <div class="thead">
+          <div>No. Solicitud</div>
+          <div>Tipo de Solicitud</div>
+          <div>Fecha</div>
+          <div>Estado</div>
+        </div>
 
-    <!-- ===================== LISTA ===================== -->
-    <div class="columns">
-      <section class="card">
-        <div class="card-head">
+        <div class="row clickable" *ngFor="let t of tickets()" (click)="abrirEditar(t)">
           <div>
-            <h3>Historial de Soporte</h3>
-            <p class="muted">Aquí está tu historial más reciente</p>
+            <button type="button" class="linkish" (click)="abrirEditar(t); $event.stopPropagation()">
+              SR#{{ t.id | number:'6.0-0' }}
+            </button>
           </div>
-          <button class="ghost">Exportar ⤓</button>
+          <div>{{ t.titulo }}</div>
+          <div>{{ t.creadoEn | date:'dd/MM/yyyy' }}</div>
+          <div><span [class]="badgeClass(t.estado)">{{ t.estado }}</span></div>
         </div>
+      </div>
+    </section>
 
-        <div class="table">
-          <div class="thead">
-            <div>No. Solicitud</div>
-            <div>Tipo de Solicitud</div>
-            <div>Fecha</div>
-            <div>Estado</div>
-          </div>
+    <!-- FAQ -->
+    <section class="card faq">
+      <h3>Preguntas Frecuentes</h3>
 
-          <!-- Fila clicable para abrir el modal de edición -->
-          <div class="row clickable" *ngFor="let t of tickets()" (click)="abrirEditar(t)">
-            <div>
-              <!-- Botón visible; evita que el click en el botón burbujee 2 veces -->
-              <button type="button" class="linkish" (click)="abrirEditar(t); $event.stopPropagation()">
-                SR#{{ t.id | number:'6.0-0' }}
-              </button>
-            </div>
-            <div>{{ t.titulo }}</div>
-            <div>{{ t.creadoEn | date:'dd/MM/yyyy' }}</div>
-            <div><span [class]="badgeClass(t.estado)">{{ t.estado }}</span></div>
-          </div>
-        </div>
-      </section>
+      <details open>
+        <summary>¿Cómo se emiten los tickets?</summary>
+        <p>Llena el formulario, realiza la reserva y crea un PNR. Luego haz clic en “Enviar ticket”.</p>
+      </details>
 
-      <!-- FAQ -->
-      <section class="card faq">
-        <h3>Preguntas Frecuentes</h3>
+      <details>
+        <summary>¿Cuál es el proceso para reembolsos?</summary>
+        <p>Abre un ticket de “Refund Request” y adjunta la evidencia.</p>
+      </details>
 
-        <details open>
-          <summary>¿Cómo se emiten los tickets?</summary>
-          <p>Llena el formulario, realiza la reserva y crea un PNR. Luego haz clic en “Enviar ticket”.</p>
-        </details>
+      <details>
+        <summary>¿Cómo puedo reemitir los tickets?</summary>
+        <p>Selecciona “Reissue Request” y explica el motivo del cambio.</p>
+      </details>
 
-        <details>
-          <summary>¿Cuál es el proceso para reembolsos?</summary>
-          <p>Abre un ticket de “Refund Request” y adjunta la evidencia.</p>
-        </details>
+      <details>
+        <summary>¿Cómo ver el historial de tickets por PNR?</summary>
+        <p>Usa el cuadro de búsqueda y filtra por tu PNR.</p>
+      </details>
+    </section>
+  </div>
+</ng-container>
 
-        <details>
-          <summary>¿Cómo puedo reemitir los tickets?</summary>
-          <p>Selecciona “Reissue Request” y explica el motivo del cambio.</p>
-        </details>
+<!-- ===== Empty state (cuenta nueva) ===== -->
+<ng-template #emptyState>
+  <section class="card empty">
+    <h3>¡Bienvenida! 🎉</h3>
+    <p class="muted">Parece que tu cuenta es nueva y aún no tienes tickets.</p>
+    <button class="btn-primary" (click)="abrirModal()">Crear mi primer ticket</button>
+  </section>
+</ng-template>
 
-        <details>
-          <summary>¿Cómo ver el historial de tickets por PNR?</summary>
-          <p>Usa el cuadro de búsqueda y filtra por tu PNR.</p>
-        </details>
-      </section>
-    </div>
-
-    <p class="error" *ngIf="error()">{{ error() }}</p>
-  </main>
-
-
-<!-- ===================== POPUP (éxito / error) ===================== -->
+<!-- ===================== POPUP ===================== -->
 <div *ngIf="popup()" class="popup-wrap" (click)="closePopup()">
   <div class="popup" (click)="$event.stopPropagation()">
     <div class="popup-icon" [class.ok]="popup()?.type==='success'" [class.err]="popup()?.type==='error'">
@@ -251,24 +209,3 @@
     </form>
   </div>
 </div>
-
-<!-- (Opcional) estilos locales para el modal clásico si los usas en otra vista -->
-<style>
-  .modal-backdrop {
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-    background: rgba(0,0,0,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .modal {
-    background: #fff;
-    border-radius: 8px;
-    padding: 2rem;
-    min-width: 350px;
-    max-width: 95vw;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-  }
-</style>
