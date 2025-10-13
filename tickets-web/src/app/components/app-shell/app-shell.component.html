@@ -1,17 +1,40 @@
+<!-- src/app/components/app-shell/app-shell.component.html -->
 <div class="layout">
   <aside class="sidemenu">
-    <!-- tu menú -->
-    <nav>
-      <a routerLink="/tickets">Soporte</a>
-      <a routerLink="/tickets/old">Viejos tickets</a>
-      <a routerLink="/agents">Agentes</a>
-      <a routerLink="/settings">Configuración</a>
-      <a routerLink="/logout">Cerrar sesión</a>
+    <div class="brand">
+      <span class="logo">✉️</span>
+      <span class="brand-text shiny-text" style="--shine-speed: 3s;">Tickets</span>
+    </div>
+
+    <nav class="menu">
+      <a class="nav-btn" routerLink="/tickets" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+        <span class="icon">📨</span>
+        <span class="label shiny-text" style="--shine-speed: 3s;">Soporte</span>
+      </a>
+
+      <a class="nav-btn" routerLink="/tickets/old" routerLinkActive="active">
+        <span class="icon">🗂️</span>
+        <span class="label shiny-text" style="--shine-speed: 3s;">Viejos tickets</span>
+      </a>
+
+      <a class="nav-btn" routerLink="/agents" routerLinkActive="active">
+        <span class="icon">👥</span>
+        <span class="label shiny-text" style="--shine-speed: 3s;">Agentes</span>
+      </a>
+
+      <a class="nav-btn" routerLink="/settings" routerLinkActive="active">
+        <span class="icon">⚙️</span>
+        <span class="label shiny-text" style="--shine-speed: 3s;">Configuración</span>
+      </a>
+
+      <button type="button" class="nav-btn danger" (click)="router.navigate(['/login']); localStorage.removeItem('auth_token')">
+        <span class="icon">🚪</span>
+        <span class="label shiny-text" style="--shine-speed: 3s;">Cerrar sesión</span>
+      </button>
     </nav>
   </aside>
 
   <main class="content">
-    <!-- aquí se renderiza la página (NUNCA “se sale” del menú) -->
     <router-outlet />
   </main>
 </div>

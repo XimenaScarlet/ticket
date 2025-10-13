@@ -1,19 +1,92 @@
+/* Layout base */
 .layout {
   display: grid;
-  grid-template-columns: 260px 1fr;  /* ancho fijo del sidebar */
+  grid-template-columns: 260px 1fr;
   min-height: 100vh;
+  background: #0e1430;
 }
+.content { padding: 24px 28px; min-width: 0; }
 
+/* Sidebar */
 .sidemenu {
-  position: sticky;   /* o fixed si prefieres */
-  top: 0;
-  height: 100vh;
-  overflow: auto;
-  padding: 20px;
-  /* tu estilo oscuro */
+  position: sticky; top: 0; height: 100vh; overflow: auto;
+  padding: 20px 16px;
+  background: radial-gradient(1200px 500px at 120% -20%, #5b2a86 0%, rgba(91,42,134,0) 40%) #0b1026;
+  border-right: 1px solid rgba(255,255,255,.06);
 }
 
-.content {
-  padding: 24px 28px;
-  min-width: 0; /* evita overflow horizontal */
+/* Brand */
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.logo { font-size: 20px; }
+.brand-text { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+
+/* Menú: botones en columna */
+.menu { display: flex; flex-direction: column; gap: 10px; }
+
+.nav-btn {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)),
+    rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.08);
+  color: #e8edf7;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .2s ease, border-color .2s ease;
+
+  .icon { opacity: .9; }
+  .label { font-weight: 600; }
+}
+
+.nav-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(43,74,255,.15), inset 0 0 0 1px rgba(255,255,255,.05);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)),
+    rgba(255,255,255,.03);
+  border-color: rgba(255,255,255,.14);
+}
+
+.nav-btn.active {
+  border-color: rgba(120,104,255,.65);
+  box-shadow:
+    0 0 0 4px rgba(120,104,255,.15),
+    0 8px 28px rgba(93,68,255,.25);
+  background:
+    linear-gradient(180deg, rgba(120,104,255,.22), rgba(120,104,255,.1)),
+    rgba(120,104,255,.06);
+}
+
+.nav-btn.danger {
+  border-color: rgba(255,99,132,.15);
+  &:hover { border-color: rgba(255,99,132,.35); }
+}
+
+/* ===== ShinyText (Angular, solo CSS) =====
+   Usa la variable --shine-speed para controlar la velocidad (ej: 3s) */
+.shiny-text {
+  --shine-speed: 4s;
+  background: linear-gradient(
+      90deg,
+      rgba(255,255,255,.85) 0%,
+      #c8b4ff 20%,
+      #ff7edb 40%,
+      #8ad0ff 60%,
+      rgba(255,255,255,.85) 80%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine var(--shine-speed) linear infinite;
+  letter-spacing: .2px;
+}
+.shiny-text.disabled { animation: none; opacity: .7; }
+
+@keyframes shine {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
 }
