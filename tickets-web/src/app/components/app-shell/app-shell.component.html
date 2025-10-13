@@ -1,0 +1,17 @@
+<div class="layout">
+  <aside class="sidemenu">
+    <!-- tu menú -->
+    <nav>
+      <a routerLink="/tickets">Soporte</a>
+      <a routerLink="/tickets/old">Viejos tickets</a>
+      <a routerLink="/agents">Agentes</a>
+      <a routerLink="/settings">Configuración</a>
+      <a routerLink="/logout">Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <!-- aquí se renderiza la página (NUNCA “se sale” del menú) -->
+    <router-outlet />
+  </main>
+</div>
