@@ -1,0 +1,31 @@
+<div class="page">
+  <header class="page-head">
+    <h2>Historial de tickets</h2>
+    <a class="btn-primary" routerLink="/tickets">Crear ticket</a>
+  </header>
+
+  <section *ngIf="loading" class="muted">Cargando…</section>
+  <section *ngIf="!loading && error" class="error">{{ error }}</section>
+
+  <!-- Cuenta nueva -->
+  <section *ngIf="!loading && !error && tickets.length === 0" class="empty">
+    <h3>Cuenta nueva</h3>
+    <p>Aún no tienes tickets en tu historial.</p>
+    <a class="btn-primary" routerLink="/tickets">Crear tu primer ticket</a>
+  </section>
+
+  <!-- Lista de tickets -->
+  <section *ngIf="!loading && !error && tickets.length > 0">
+    <div class="table">
+      <div class="thead">
+        <div>No.</div><div>Título</div><div>Estado</div><div>Creado</div>
+      </div>
+      <div class="row" *ngFor="let t of tickets">
+        <div>#{{ t.id }}</div>
+        <div>{{ t.titulo }}</div>
+        <div>{{ t.estado }}</div>
+        <div>{{ t.creadoEn | date:'short' }}</div>
+      </div>
+    </div>
+  </section>
+</div>

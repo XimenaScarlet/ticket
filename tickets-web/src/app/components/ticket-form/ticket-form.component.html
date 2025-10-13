@@ -1,0 +1,36 @@
+<h3>Nuevo Ticket</h3>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label>Título</label><br />
+    <input formControlName="titulo" />
+    <small *ngIf="form.controls.titulo.invalid && form.controls.titulo.touched">
+      Mínimo 3 caracteres
+    </small>
+  </div>
+
+  <div>
+    <label>Descripción</label><br />
+    <textarea formControlName="descripcion"></textarea>
+  </div>
+
+  <div>
+    <label>Estado</label><br />
+    <select formControlName="estado">
+      <option value="Abierto">Abierto</option>
+      <option value="EnProgreso">EnProgreso</option>
+      <option value="Cerrado">Cerrado</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Prioridad (1–5)</label><br />
+    <input type="number" formControlName="prioridad" min="1" max="5" />
+  </div>
+
+  <button type="submit" [disabled]="loading || form.invalid">
+    {{ loading ? 'Guardando...' : 'Crear' }}
+  </button>
+
+  <div *ngIf="msg">{{ msg }}</div>
+</form>

@@ -1,0 +1,63 @@
+<div class="auth-page">
+  <div class="panel-left">
+    <div class="brand">
+      <div class="logo">✉️</div>
+      <div class="title">
+        <h1>Tickets</h1>
+        <p>Soporte ágil para tu agencia</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="card">
+      <div class="card-head">
+        <img class="mark" alt="logo" src="assets/logo.svg" onerror="this.style.display='none'"/>
+        <h2>Iniciar sesión</h2>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label class="field">
+          <span class="icon">📧</span>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Email"
+            [class.is-invalid]="f.email.touched && f.email.invalid"
+            autocomplete="email" />
+        </label>
+        <div class="hint" *ngIf="f.email.touched && f.email.errors?.['required']">El email es obligatorio.</div>
+        <div class="hint" *ngIf="f.email.touched && f.email.errors?.['email']">Escribe un email válido.</div>
+
+        <label class="field">
+          <span class="icon">🔒</span>
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="Contraseña"
+            [class.is-invalid]="f.password.touched && f.password.invalid"
+            autocomplete="current-password" />
+        </label>
+        <div class="hint" *ngIf="f.password.touched && f.password.errors?.['required']">La contraseña es obligatoria.</div>
+        <div class="hint" *ngIf="f.password.touched && f.password.errors?.['minlength']">Mínimo 4 caracteres.</div>
+
+        <button class="btn" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? 'Entrando…' : 'Entrar' }}
+        </button>
+
+        <div class="error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+        <div class="links">
+          <a routerLink="/register">¿No tienes cuenta? <strong>Crear una</strong></a>
+          <a class="muted" tabindex="-1">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <div class="divider"><span>o continúa con</span></div>
+        <div class="socials">
+          <button type="button" class="social">Google</button>
+          <button type="button" class="social">Facebook</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

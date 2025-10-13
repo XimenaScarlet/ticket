@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_pwd
+      POSTGRES_DB: tickets
+    ports:
+      - "5433:5432"   # <-- cambia el puerto de host
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:

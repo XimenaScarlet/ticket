@@ -1,0 +1,30 @@
+.page { padding: 24px; }
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.btn-primary {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7b61ff, #5e9bff);
+  color: #fff;
+  text-decoration: none;
+}
+.muted { opacity: .7; }
+.error { color: #ff6b6b; }
+.empty {
+  border: 1px dashed rgba(255, 255, 255, .2);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.table { display: grid; gap: 8px; }
+.thead, .row {
+  display: grid;
+  grid-template-columns: 80px 1fr 140px 200px;
+  gap: 12px;
+  align-items: center;
+}
+.thead { opacity: .7; font-weight: 600; }

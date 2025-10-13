@@ -1,0 +1,263 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">✉️</span>
+      <span class="name">Tickets</span>
+    </div>
+
+<nav class="menu">
+  <a class="item" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <span class="icon">📨</span><span>Soporte</span>
+  </a>
+
+  <a class="item" routerLink="/viejos" routerLinkActive="active">
+    <span class="icon">🗂️</span><span>Viejos tickets</span>
+  </a>
+
+  <a class="item" routerLink="/agentes" routerLinkActive="active">
+    <span class="icon">👥</span><span>Agentes</span>
+  </a>
+
+  <a class="item" routerLink="/configuracion" routerLinkActive="active">
+    <span class="icon">⚙️</span><span>Configuración</span>
+  </a>
+
+  <button class="item" (click)="logout()" style="text-align:left; width:100%; background:transparent; border:0; cursor:pointer;">
+    <span class="icon">🚪</span><span>Cerrar sesión</span>
+  </button>
+</nav>
+
+
+  <!-- Main -->
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>Soporte de Tickets</h1>
+        <p class="muted">Cuando los clientes tienen problemas, abren tickets de soporte.</p>
+      </div>
+
+      <div class="actions">
+        <div class="search">
+          <input placeholder="Buscar" />
+        </div>
+        <button class="chip">$ 1,120</button>
+        <button class="chip">Viaje Aéreo ▾</button>
+      </div>
+    </header>
+
+    <!-- Botón para abrir modal de nuevo ticket -->
+    <div style="margin-bottom: 1rem;">
+      <button class="btn" (click)="abrirModal()">Crear nuevo ticket</button>
+    </div>
+
+    <!-- ===================== LISTA ===================== -->
+    <div class="columns">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h3>Historial de Soporte</h3>
+            <p class="muted">Aquí está tu historial más reciente</p>
+          </div>
+          <button class="ghost">Exportar ⤓</button>
+        </div>
+
+        <div class="table">
+          <div class="thead">
+            <div>No. Solicitud</div>
+            <div>Tipo de Solicitud</div>
+            <div>Fecha</div>
+            <div>Estado</div>
+          </div>
+
+          <!-- Fila clicable para abrir el modal de edición -->
+          <div class="row clickable" *ngFor="let t of tickets()" (click)="abrirEditar(t)">
+            <div>
+              <!-- Botón visible; evita que el click en el botón burbujee 2 veces -->
+              <button type="button" class="linkish" (click)="abrirEditar(t); $event.stopPropagation()">
+                SR#{{ t.id | number:'6.0-0' }}
+              </button>
+            </div>
+            <div>{{ t.titulo }}</div>
+            <div>{{ t.creadoEn | date:'dd/MM/yyyy' }}</div>
+            <div><span [class]="badgeClass(t.estado)">{{ t.estado }}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card faq">
+        <h3>Preguntas Frecuentes</h3>
+
+        <details open>
+          <summary>¿Cómo se emiten los tickets?</summary>
+          <p>Llena el formulario, realiza la reserva y crea un PNR. Luego haz clic en “Enviar ticket”.</p>
+        </details>
+
+        <details>
+          <summary>¿Cuál es el proceso para reembolsos?</summary>
+          <p>Abre un ticket de “Refund Request” y adjunta la evidencia.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo puedo reemitir los tickets?</summary>
+          <p>Selecciona “Reissue Request” y explica el motivo del cambio.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo ver el historial de tickets por PNR?</summary>
+          <p>Usa el cuadro de búsqueda y filtra por tu PNR.</p>
+        </details>
+      </section>
+    </div>
+
+    <p class="error" *ngIf="error()">{{ error() }}</p>
+  </main>
+
+
+<!-- ===================== POPUP (éxito / error) ===================== -->
+<div *ngIf="popup()" class="popup-wrap" (click)="closePopup()">
+  <div class="popup" (click)="$event.stopPropagation()">
+    <div class="popup-icon" [class.ok]="popup()?.type==='success'" [class.err]="popup()?.type==='error'">
+      {{ popup()?.type==='success' ? '✔' : '!' }}
+    </div>
+    <div class="popup-text">
+      {{ popup()?.text }}
+    </div>
+    <button type="button" class="popup-close" (click)="closePopup()">Cerrar</button>
+  </div>
+</div>
+
+<!-- ===================== MODAL CREAR ===================== -->
+<div *ngIf="showModal()" class="overlay">
+  <div class="modal-card">
+    <h3>Crear Nuevo Ticket</h3>
+    <p class="muted">Llena toda la información y haz clic en enviar</p>
+
+    <form class="grid" [formGroup]="form" (ngSubmit)="submitTicket()">
+      <label>
+        <span>Tipo de Solicitud *</span>
+        <select formControlName="requestType">
+          <option>Reissue Request</option>
+          <option>Refund Request</option>
+          <option>Void Request</option>
+          <option>VIP Request</option>
+        </select>
+      </label>
+
+      <label>
+        <span>PNR</span>
+        <input formControlName="pnr" placeholder="02AU6FD" />
+      </label>
+
+      <label>
+        <span>Nombre del Pasajero</span>
+        <input formControlName="passenger" placeholder="Mark Anderson" />
+      </label>
+
+      <label>
+        <span>Número de Ticket</span>
+        <input formControlName="ticketNumber" placeholder="996502333736727" />
+      </label>
+
+      <label>
+        <span>Motivo de Reemisión</span>
+        <select formControlName="reissueReason">
+          <option>Voluntary Reissue</option>
+          <option>Involuntary Reissue</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Fecha de Cambio</span>
+        <input type="date" formControlName="changeDate" />
+      </label>
+
+      <label>
+        <span>Número de Vuelo</span>
+        <input formControlName="flightNo" placeholder="BG602" />
+      </label>
+
+      <label>
+        <span>Observaciones</span>
+        <input formControlName="remarks" placeholder="Escribe tus observaciones" />
+      </label>
+
+      <label>
+        <span>Prioridad</span>
+        <select formControlName="prioridad">
+          <option [value]="1">1 (Alta)</option>
+          <option [value]="2">2</option>
+          <option [value]="3">3 (Media)</option>
+          <option [value]="4">4</option>
+          <option [value]="5">5 (Baja)</option>
+        </select>
+      </label>
+
+      <div class="row-end">
+        <button class="btn" type="submit" [disabled]="loading() || form.invalid">
+          {{ loading() ? 'Enviando…' : 'Enviar Ticket' }}
+        </button>
+        <button type="button" class="ghost" (click)="cerrarModal()" style="margin-left:8px;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MODAL EDITAR ===================== -->
+<div *ngIf="showEdit()" class="overlay-edit">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h3>Editar Ticket</h3>
+    <p class="muted">Cambia el estado y la prioridad</p>
+
+    <form [formGroup]="editForm" (ngSubmit)="guardarEdicion()" class="grid">
+      <label>
+        <span>Estado</span>
+        <select formControlName="estado">
+          <option value="Abierto">Abierto</option>
+          <option value="EnProgreso">En Progreso</option>
+          <option value="Cerrado">Cerrado</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Prioridad</span>
+        <select formControlName="prioridad">
+          <option [value]="1">1 (Alta)</option>
+          <option [value]="2">2</option>
+          <option [value]="3">3 (Media)</option>
+          <option [value]="4">4</option>
+          <option [value]="5">5 (Baja)</option>
+        </select>
+      </label>
+
+      <div class="row-end">
+        <button class="btn" type="submit" [disabled]="loading() || editForm.invalid">
+          {{ loading() ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+        <button type="button" class="ghost" (click)="cerrarEditar()" style="margin-left:8px;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- (Opcional) estilos locales para el modal clásico si los usas en otra vista -->
+<style>
+  .modal-backdrop {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2rem;
+    min-width: 350px;
+    max-width: 95vw;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+</style>

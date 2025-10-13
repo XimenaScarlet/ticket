@@ -1,0 +1,112 @@
+<app-particles-bg></app-particles-bg>
+<div class="auth-wrap">
+  <div class="card-shell">
+    <!-- Izquierda (mismo layout del login) -->
+    <div class="left">
+      <div class="brand">
+        <div class="logo-mark">❤</div>
+        <div class="brand-name">My Discounted Labs</div>
+      </div>
+
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=900&auto=format&fit=crop" alt="Cover" />
+        <div class="shapes">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+          <span class="heart"></span>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © {{ currentYear }} · My Discounted Labs · All rights reserved
+      </div>
+    </div>
+
+    <!-- Derecha -->
+    <div class="right">
+      <div class="panel">
+        <div class="tabs">
+          <a class="tab" routerLink="/login">Sign In</a>
+          <button class="tab active" type="button">Sign Up</button>
+        </div>
+
+        <form (ngSubmit)="submit()" #f="ngForm" novalidate class="form">
+          <label class="field">
+            <span>Full Name</span>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              placeholder="Tu nombre"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              required
+              autocomplete="username"
+              placeholder="you@email.com"
+            />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              required
+              autocomplete="new-password"
+              placeholder="••••••••"
+            />
+          </label>
+
+          <button
+            class="btn-primary"
+            type="submit"
+            (click)="submit()"
+            [disabled]="loading || !f.form.valid">
+            {{ loading ? 'Creating…' : 'Sign Up' }}
+          </button>
+
+
+          <div class="muted small center">
+            Already have an account?
+            <a routerLink="/login">Sign In</a>
+          </div>
+        </form>
+
+        <div class="bottom-links">
+          <div class="social">
+            <a aria-label="LinkedIn">in</a>
+            <a aria-label="Instagram">ig</a>
+            <a aria-label="Facebook">f</a>
+            <a aria-label="Twitter">x</a>
+          </div>
+          <div class="contact">
+            <span>+52 55 0000 0000</span>
+            <span>info@mydiscountedlabs.io</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup de error -->
+<dialog id="registerErrorDialog" (cancel)="closeDialog()">
+  <form method="dialog" class="dlg">
+    <h4>Registro no completado</h4>
+    <p>{{ errorMsg }}</p>
+    <div class="dlg-actions">
+      <button class="btn-secondary" (click)="closeDialog()">Cerrar</button>
+      <a class="btn-link" routerLink="/login">Ir a Iniciar sesión</a>
+    </div>
+  </form>
+</dialog>
