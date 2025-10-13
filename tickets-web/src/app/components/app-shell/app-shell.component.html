@@ -7,7 +7,10 @@
     </div>
 
     <nav class="menu">
-      <a class="nav-btn" routerLink="/tickets" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+      <a class="nav-btn"
+         routerLink="/tickets"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
         <span class="icon">📨</span>
         <span class="label shiny-text" style="--shine-speed: 3s;">Soporte</span>
       </a>
@@ -27,7 +30,7 @@
         <span class="label shiny-text" style="--shine-speed: 3s;">Configuración</span>
       </a>
 
-      <button type="button" class="nav-btn danger" (click)="router.navigate(['/login']); localStorage.removeItem('auth_token')">
+      <button type="button" class="nav-btn danger" (click)="logout()">
         <span class="icon">🚪</span>
         <span class="label shiny-text" style="--shine-speed: 3s;">Cerrar sesión</span>
       </button>
