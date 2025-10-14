@@ -17,4 +17,5 @@
   transition: transform .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
   box-shadow: 0 2px 10px rgba(0,0,0,.15) inset, 0 2px 10px rgba(0,0,0,.08);
 }
-.pill:hove
+.pill:hover{ background: var(--pill-bg); color: var(--hover-text); transform: translateY(-1px); }
+.pill.is-active{ background: var(--pill-bg); color: var(--hover-text); }

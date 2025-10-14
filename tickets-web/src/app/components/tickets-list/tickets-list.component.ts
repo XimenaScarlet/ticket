@@ -5,10 +5,32 @@ import { RouterModule, Router } from '@angular/router';     // 👈
 import { TicketsService } from '../../services/tickets.service';
 import { AuthService } from '../../services/auth.service';   // 👈
 import { Ticket } from '../../models/ticket.model';
+import { PillNavComponent, PillNavItem } from '../pill-nav/pill-nav.component';
 
 type UiEstado = 'Abierto' | 'EnProgreso' | 'Cerrado';
 type Popup = { type: 'success' | 'error'; text: string };
+@Component({
+  standalone: true,
+  selector: 'app-tickets-list',
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterLink,
+    PillNavComponent, // ⬅️ AGREGA AQUÍ
+  ],
+  templateUrl: './tickets-list.component.html',
+  styleUrls: ['./tickets-list.component.scss'],
+})
+export class TicketsListComponent {
+  // ...tu lógica actual
 
+  navItems: PillNavItem[] = [
+    { label: 'Soporte', href: '/tickets' },
+    { label: 'Viejos tickets', href: '/tickets/old' },
+    { label: 'Agentes', href: '/agents' },
+    { label: 'Configuración', href: '/settings' },
+  ];
+}
 @Component({
   selector: 'app-tickets-list',
   standalone: true,
