@@ -67,10 +67,10 @@ export class TicketsListComponent implements OnInit {
 
   // Items para la pill nav superior
   navItems: PillNavItem[] = [
-    { label: 'Soporte',        href: '/tickets' },
-    { label: 'Viejos tickets', href: '/tickets/old' },
-    { label: 'Agentes',        href: '/agents' },
-    { label: 'Configuración',  href: '/settings' },
+    { label: 'Perfil',       href: '/profile' },
+  { label: 'Knowledge',    href: '/knowledge' },
+  { label: 'Dispositivos', href: '/devices' },
+  { label: 'Buscar',       href: '/search' },
   ];
 
   ngOnInit(): void { this.load(); }
