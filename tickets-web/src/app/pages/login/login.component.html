@@ -1,3 +1,15 @@
+<!-- Fondo -->
+<app-liquid-ether
+  [colors]="['#5227FF', '#FF9FFC', '#B19EEF']"
+  [mouseForce]="20"
+  [cursorSize]="100"
+  [isViscous]="false"
+  [resolution]="0.5"
+  [autoDemo]="true"
+  [autoSpeed]="0.5"
+  [autoIntensity]="2.2"
+></app-liquid-ether>
+
 <!-- ===== NAV SUPERIOR (centrado) ===== -->
 <div class="pillnav-wrap">
   <app-pill-nav
@@ -19,7 +31,6 @@
     </button>
   </div>
 </header>
-
 
 <!-- (se quitó la barra de búsqueda) -->
 
@@ -93,7 +104,7 @@
     <div class="card empty glass">
       <h3>¡Bienvenida! 🎉</h3>
       <p class="muted">Parece que tu cuenta es nueva y aún no tienes tickets.</p>
-      <button class="btn-primary spaced" (click)="abrirModal()">Crear mi primer ticket</button>
+      <button class="btn-outline-white spaced" (click)="abrirModal()">Crear mi primer ticket</button>
     </div>
   </section>
 </ng-template>
