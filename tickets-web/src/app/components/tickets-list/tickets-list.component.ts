@@ -9,7 +9,7 @@ import { AuthService } from '../../services/auth.service';
 import { Ticket } from '../../models/ticket.model';
 
 // ✅ IMPORTS STANDALONE (rutas relativas correctas)
-import { LiquidEtherComponent } from '../../shared/liquid-ether/liquid-ether.component';
+import { LiquidEtherComponent } from '../shared/liquid-ether/liquid-ether.component';
 import { PillNavComponent, PillNavItem } from '../../components/pill-nav/pill-nav.component';
 
 type UiEstado = 'Abierto' | 'EnProgreso' | 'Cerrado';
