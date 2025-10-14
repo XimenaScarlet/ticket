@@ -1,4 +1,4 @@
-// src/app/tickets/tickets-list/tickets-list.component.ts
+// src/app/components/tickets-list/tickets-list.component.ts
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -8,7 +8,7 @@ import { TicketsService } from '../../services/tickets.service';
 import { AuthService } from '../../services/auth.service';
 import { Ticket } from '../../models/ticket.model';
 
-// ✅ Importa los componentes standalone que usas en la plantilla
+// ✅ IMPORTS STANDALONE (rutas relativas correctas)
 import { LiquidEtherComponent } from '../../shared/liquid-ether/liquid-ether.component';
 import { PillNavComponent, PillNavItem } from '../../components/pill-nav/pill-nav.component';
 
@@ -22,8 +22,8 @@ type Popup = { type: 'success' | 'error'; text: string };
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    LiquidEtherComponent,   // ⬅️ requerido por <app-liquid-ether>
-    PillNavComponent        // ⬅️ requerido por <app-pill-nav>
+    LiquidEtherComponent,  // ⬅️ ahora sí resuelve
+    PillNavComponent
   ],
   templateUrl: './tickets-list.component.html',
   styleUrls: ['./tickets-list.component.scss'],
@@ -67,7 +67,7 @@ export class TicketsListComponent implements OnInit {
     prioridad: [3, [Validators.min(1), Validators.max(5)] as any],
   });
 
-  // ✅ Items de la PillNav que pediste
+  // Nav superior
   navItems: PillNavItem[] = [
     { label: 'Logo',         href: '/tickets' },
     { label: 'Perfil',       href: '/profile' },
