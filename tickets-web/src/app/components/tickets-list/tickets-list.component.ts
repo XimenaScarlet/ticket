@@ -147,4 +147,11 @@ export class TicketsListComponent implements OnInit {
     this.auth.logout();
     this.router.navigate(['/login']);
   }
+  navItems = [
+  { label: 'Soporte',       href: '/tickets' },
+  { label: 'Viejos tickets',href: '/tickets/old' },
+  { label: 'Agentes',       href: '/agents' },
+  { label: 'Configuración', href: '/settings' },
+];
+
 }

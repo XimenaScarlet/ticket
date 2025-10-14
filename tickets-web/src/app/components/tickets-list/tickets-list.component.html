@@ -1,4 +1,23 @@
-<!-- src/app/components/tickets-list/tickets-list.component.html -->
+<!-- NUEVO: pill nav arriba -->
+<app-pill-nav
+  [logo]="'assets/logo.svg'"
+  [items]="navItems"
+  [baseColor]="'#ffffff'"
+  [pillColor]="'#5b4df5'"
+  [hoveredPillTextColor]="'#ffffff'"
+  [pillTextColor]="'#ffffff'">
+</app-pill-nav>
+
+<!-- lo que ya tenías abajo -->
+<header class="page-head centered">
+  <h2 class="title">Soporte de Tickets</h2>
+  <div class="actions-centered">
+    <a class="btn-primary" (click)="abrirModal()">Crear nuevo ticket</a>
+  </div>
+</header>
+<section class="filters-centered">
+  <input class="search" placeholder="Buscar" />
+</section>
 
 <header class="page-head centered">
   <h2 class="title">Soporte de Tickets</h2>
