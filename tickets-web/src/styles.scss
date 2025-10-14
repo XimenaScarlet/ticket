@@ -165,3 +165,37 @@ dialog{
   .left{ order:2; }
   .right{ order:1; }
 }
+/* Quita subrayado global a enlaces-botón */
+a.btn-outline-white,
+button.btn-outline-white {
+  text-decoration: none;
+}
+
+/* Botón transparente con borde blanco y texto blanco */
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .6rem 1rem;
+  border: 1.5px solid #fff;
+  color: #fff;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .08s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+  font-weight: 600;
+}
+
+.btn-outline-white:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.btn-outline-white:active {
+  transform: translateY(1px);
+}
+
+.btn-outline-white:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
