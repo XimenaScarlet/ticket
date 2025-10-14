@@ -1,28 +1,22 @@
-import { Component, Input, computed, inject } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 export type PillNavItem = { label: string; href: string; ariaLabel?: string };
 
 @Component({
-  standalone: true,
   selector: 'app-pill-nav',
-  imports: [CommonModule, RouterLink],
+  standalone: true,
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './pill-nav.component.html',
   styleUrls: ['./pill-nav.component.scss'],
 })
 export class PillNavComponent {
-  private router = inject(Router);
-
-  @Input() logo = 'assets/logo.svg';
+  @Input() logo = '';
   @Input() logoAlt = 'Logo';
   @Input() items: PillNavItem[] = [];
-  @Input() className = '';
   @Input() baseColor = '#ffffff';
-  @Input() pillColor = '#060010';
+  @Input() pillColor = '#5b4df5';
   @Input() hoveredPillTextColor = '#ffffff';
   @Input() pillTextColor = '#ffffff';
-
-  currentUrl = computed(() => this.router.url);
-  isActive = (href: string) => this.currentUrl().startsWith(href);
 }

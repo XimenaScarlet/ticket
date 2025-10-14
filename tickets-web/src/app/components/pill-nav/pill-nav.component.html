@@ -1,25 +1,20 @@
-<nav class="pill-nav {{ className }}"
+<nav class="pill-nav"
      [style.--base]="baseColor"
      [style.--pill-bg]="pillColor"
      [style.--hover-text]="hoveredPillTextColor"
      [style.--pill-text]="pillTextColor"
      aria-label="Primary">
   <a class="pill-logo" [routerLink]="items?.[0]?.href || '/tickets'" aria-label="Home">
-    <img [src]="logo" [alt]="logoAlt" />
+    <img [src]="logo" [alt]="logoAlt"/>
   </a>
 
-  <ul class="pill-list" role="menubar">
-    <li *ngFor="let item of items" role="none">
-      <a role="menuitem"
-         class="pill"
-         [routerLink]="item.href"
-         [attr.aria-label]="item.ariaLabel || item.label"
-         [class.is-active]="isActive(item.href)">
-        <span class="hover-circle" aria-hidden="true"></span>
-        <span class="label-stack">
-          <span class="pill-label">{{ item.label }}</span>
-          <span class="pill-label-hover" aria-hidden="true">{{ item.label }}</span>
-        </span>
+  <ul class="pill-list">
+    <li *ngFor="let it of items">
+      <a class="pill"
+         [routerLink]="it.href"
+         routerLinkActive="is-active"
+         [attr.aria-label]="it.ariaLabel || it.label">
+        <span class="pill-label">{{ it.label }}</span>
       </a>
     </li>
   </ul>
