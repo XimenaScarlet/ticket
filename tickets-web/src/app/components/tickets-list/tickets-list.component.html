@@ -7,14 +7,14 @@
   [resolution]="0.5"
   [autoDemo]="true"
   [autoSpeed]="0.5"
-  [autoIntensity]="2.2"
-></app-liquid-ether>
+  [autoIntensity]="2.2">
+</app-liquid-ether>
 
-<!-- ===== NAV SUPERIOR (centrado) ===== -->
+<!-- En TS, navItems = Logo/Perfil/Knowledge/Dispositivos/Buscar -->
 <div class="pillnav-wrap">
   <app-pill-nav
     [logo]="'assets/logo.svg'"
-    [items]="navItems"                <!-- En el TS: Perfil/Knowledge/Dispositivos/Buscar -->
+    [items]="navItems"
     [baseColor]="'#ffffff'"
     [pillColor]="'#5b4df5'"
     [hoveredPillTextColor]="'#ffffff'"
@@ -22,7 +22,6 @@
   </app-pill-nav>
 </div>
 
-<!-- ===== ENCABEZADO (centrado en su sección) ===== -->
 <header class="page-head centered">
   <h2 class="title">Soporte de Tickets</h2>
   <div class="actions-centered">
@@ -32,12 +31,9 @@
   </div>
 </header>
 
-<!-- ===== MENSAJES DE ERROR ===== -->
 <p class="error" *ngIf="error()">{{ error() }}</p>
 
-<!-- ===== CONTENIDO ===== -->
 <ng-container *ngIf="!loading()">
-  <!-- Lista con datos -->
   <div *ngIf="tickets()?.length; else emptyState" class="columns">
     <section class="card">
       <div class="card-head">
@@ -69,25 +65,20 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="card faq">
       <h3>Preguntas Frecuentes</h3>
-
       <details open>
         <summary>¿Cómo se emiten los tickets?</summary>
         <p>Llena el formulario, realiza la reserva y crea un PNR. Luego haz clic en “Enviar ticket”.</p>
       </details>
-
       <details>
         <summary>¿Cuál es el proceso para reembolsos?</summary>
         <p>Abre un ticket de “Refund Request” y adjunta la evidencia.</p>
       </details>
-
       <details>
         <summary>¿Cómo puedo reemitir los tickets?</summary>
         <p>Selecciona “Reissue Request” y explica el motivo del cambio.</p>
       </details>
-
       <details>
         <summary>¿Cómo ver el historial de tickets por PNR?</summary>
         <p>Usa el cuadro de búsqueda y filtra por tu PNR.</p>
@@ -96,7 +87,6 @@
   </div>
 </ng-container>
 
-<!-- ===== EMPTY STATE (transparente/vidriado, centrado; botón más abajo) ===== -->
 <ng-template #emptyState>
   <section class="empty-zone">
     <div class="card empty glass">
@@ -109,7 +99,6 @@
   </section>
 </ng-template>
 
-<!-- ===== POPUP ===== -->
 <div *ngIf="popup()" class="popup-wrap" (click)="closePopup()">
   <div class="popup" (click)="$event.stopPropagation()">
     <div class="popup-icon" [class.ok]="popup()?.type==='success'" [class.err]="popup()?.type==='error'">
@@ -122,7 +111,6 @@
   </div>
 </div>
 
-<!-- ===== MODAL CREAR ===== -->
 <div *ngIf="showModal()" class="overlay">
   <div class="modal-card">
     <h3>Crear Nuevo Ticket</h3>
@@ -198,7 +186,6 @@
   </div>
 </div>
 
-<!-- ===== MODAL EDITAR ===== -->
 <div *ngIf="showEdit()" class="overlay-edit">
   <div class="modal-card" (click)="$event.stopPropagation()">
     <h3>Editar Ticket</h3>
