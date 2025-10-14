@@ -1,8 +1,20 @@
+<!-- Fondo animado -->
+<app-liquid-ether
+  [colors]="['#5227FF', '#FF9FFC', '#B19EEF']"
+  [mouseForce]="20"
+  [cursorSize]="100"
+  [isViscous]="false"
+  [resolution]="0.5"
+  [autoDemo]="true"
+  [autoSpeed]="0.5"
+  [autoIntensity]="2.2"
+></app-liquid-ether>
+
 <!-- ===== NAV SUPERIOR (centrado) ===== -->
 <div class="pillnav-wrap">
   <app-pill-nav
     [logo]="'assets/logo.svg'"
-    [items]="navItems"
+    [items]="navItems"                <!-- En el TS: Perfil/Knowledge/Dispositivos/Buscar -->
     [baseColor]="'#ffffff'"
     [pillColor]="'#5b4df5'"
     [hoveredPillTextColor]="'#ffffff'"
@@ -14,14 +26,11 @@
 <header class="page-head centered">
   <h2 class="title">Soporte de Tickets</h2>
   <div class="actions-centered">
-    <button type="button" class="btn-outline-white" (click)="abrirModal()">
+    <button type="button" class="btn-outline-white no-underline" (click)="abrirModal()">
       Crear nuevo ticket
     </button>
   </div>
 </header>
-
-
-<!-- (se quitó la barra de búsqueda) -->
 
 <!-- ===== MENSAJES DE ERROR ===== -->
 <p class="error" *ngIf="error()">{{ error() }}</p>
@@ -87,13 +96,15 @@
   </div>
 </ng-container>
 
-<!-- ===== EMPTY STATE (transparente, centrado, botón más abajo) ===== -->
+<!-- ===== EMPTY STATE (transparente/vidriado, centrado; botón más abajo) ===== -->
 <ng-template #emptyState>
   <section class="empty-zone">
     <div class="card empty glass">
       <h3>¡Bienvenida! 🎉</h3>
       <p class="muted">Parece que tu cuenta es nueva y aún no tienes tickets.</p>
-      <button class="btn-primary spaced" (click)="abrirModal()">Crear mi primer ticket</button>
+      <button class="btn-outline-white spaced no-underline" (click)="abrirModal()">
+        Crear mi primer ticket
+      </button>
     </div>
   </section>
 </ng-template>
