@@ -1,107 +1,225 @@
-<app-liquid-ether
-  [colors]="['#5227FF', '#FF9FFC', '#B19EEF']"
-  [mouseForce]="20"
-  [cursorSize]="100"
-  [isViscous]="false"
-  [resolution]="0.5"
-  [autoDemo]="true"
-  [autoSpeed]="0.5"
-  [autoIntensity]="2.2"
-></app-liquid-ether>
-<app-particles-bg></app-particles-bg>
-<div class="auth-wrap">
-  <div class="card-shell">
-    <!-- Panel izquierdo -->
-    <div class="left">
-      <div class="brand">
-        <div class="logo-mark">❤</div>
-        <div class="brand-name">My Discounted Labs</div>
+<!-- ===== NAV SUPERIOR (centrado) ===== -->
+<div class="pillnav-wrap">
+  <app-pill-nav
+    [logo]="'assets/logo.svg'"
+    [items]="navItems"
+    [baseColor]="'#ffffff'"
+    [pillColor]="'#5b4df5'"
+    [hoveredPillTextColor]="'#ffffff'"
+    [pillTextColor]="'#ffffff'">
+  </app-pill-nav>
+</div>
+
+<!-- ===== ENCABEZADO (centrado en su sección) ===== -->
+<header class="page-head centered">
+  <h2 class="title">Soporte de Tickets</h2>
+  <div class="actions-centered">
+    <button type="button" class="btn-outline-white" (click)="abrirModal()">
+      Crear nuevo ticket
+    </button>
+  </div>
+</header>
+
+
+<!-- (se quitó la barra de búsqueda) -->
+
+<!-- ===== MENSAJES DE ERROR ===== -->
+<p class="error" *ngIf="error()">{{ error() }}</p>
+
+<!-- ===== CONTENIDO ===== -->
+<ng-container *ngIf="!loading()">
+  <!-- Lista con datos -->
+  <div *ngIf="tickets()?.length; else emptyState" class="columns">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Historial de Soporte</h3>
+          <p class="muted">Aquí está tu historial más reciente</p>
+        </div>
+        <button class="ghost">Exportar ⤓</button>
       </div>
 
-      <div class="hero">
-        <!-- Cambia esta imagen por la tuya si quieres -->
-        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=900&auto=format&fit=crop" alt="Doctor" />
-        <div class="shapes">
-          <span class="bar bar-1"></span>
-          <span class="bar bar-2"></span>
-          <span class="bar bar-3"></span>
-          <span class="heart"></span>
+      <div class="table">
+        <div class="thead">
+          <div>No. Solicitud</div>
+          <div>Tipo de Solicitud</div>
+          <div>Fecha</div>
+          <div>Estado</div>
+        </div>
+
+        <div class="row clickable" *ngFor="let t of tickets()" (click)="abrirEditar(t)">
+          <div>
+            <button type="button" class="linkish" (click)="abrirEditar(t); $event.stopPropagation()">
+              SR#{{ t.id | number:'6.0-0' }}
+            </button>
+          </div>
+          <div>{{ t.titulo }}</div>
+          <div>{{ t.creadoEn | date:'dd/MM/yyyy' }}</div>
+          <div><span [class]="badgeClass(t.estado)">{{ t.estado }}</span></div>
         </div>
       </div>
+    </section>
 
-      <div class="copyright">
-        © {{ currentYear }} · My Discounted Labs · All rights reserved
-      </div>
+    <!-- FAQ -->
+    <section class="card faq">
+      <h3>Preguntas Frecuentes</h3>
+
+      <details open>
+        <summary>¿Cómo se emiten los tickets?</summary>
+        <p>Llena el formulario, realiza la reserva y crea un PNR. Luego haz clic en “Enviar ticket”.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuál es el proceso para reembolsos?</summary>
+        <p>Abre un ticket de “Refund Request” y adjunta la evidencia.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo puedo reemitir los tickets?</summary>
+        <p>Selecciona “Reissue Request” y explica el motivo del cambio.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo ver el historial de tickets por PNR?</summary>
+        <p>Usa el cuadro de búsqueda y filtra por tu PNR.</p>
+      </details>
+    </section>
+  </div>
+</ng-container>
+
+<!-- ===== EMPTY STATE (transparente, centrado, botón más abajo) ===== -->
+<ng-template #emptyState>
+  <section class="empty-zone">
+    <div class="card empty glass">
+      <h3>¡Bienvenida! 🎉</h3>
+      <p class="muted">Parece que tu cuenta es nueva y aún no tienes tickets.</p>
+      <button class="btn-primary spaced" (click)="abrirModal()">Crear mi primer ticket</button>
     </div>
+  </section>
+</ng-template>
 
-    <!-- Panel derecho -->
-    <div class="right">
-      <div class="panel">
-        <div class="tabs">
-          <button class="tab active">Sign In</button>
-          <a class="tab" routerLink="/register">Sign Up</a>
-        </div>
-
-        <form (ngSubmit)="submit()" #f="ngForm" novalidate class="form">
-          <label class="field">
-            <span>Email</span>
-            <input
-              type="email"
-              name="email"
-              [(ngModel)]="email"
-              required
-              autocomplete="username"
-              placeholder="you@email.com"
-            />
-          </label>
-
-          <label class="field">
-            <span>Password</span>
-            <input
-              type="password"
-              name="password"
-              [(ngModel)]="password"
-              required
-              autocomplete="current-password"
-              placeholder="••••••••"
-            />
-          </label>
-
-          <button class="btn-primary" type="submit" [disabled]="loading || !f.form.valid">
-            {{ loading ? 'Signing in…' : 'Sign In' }}
-          </button>
-
-          <div class="muted small center">
-            Don’t have an account?
-            <a routerLink="/register">Create one</a>
-          </div>
-        </form>
-
-        <div class="bottom-links">
-          <div class="social">
-            <a aria-label="LinkedIn">in</a>
-            <a aria-label="Instagram">ig</a>
-            <a aria-label="Facebook">f</a>
-            <a aria-label="Twitter">x</a>
-          </div>
-          <div class="contact">
-            <span>+52 55 0000 0000</span>
-            <span>info@mydiscountedlabs.io</span>
-          </div>
-        </div>
-      </div>
+<!-- ===== POPUP ===== -->
+<div *ngIf="popup()" class="popup-wrap" (click)="closePopup()">
+  <div class="popup" (click)="$event.stopPropagation()">
+    <div class="popup-icon" [class.ok]="popup()?.type==='success'" [class.err]="popup()?.type==='error'">
+      {{ popup()?.type==='success' ? '✔' : '!' }}
     </div>
+    <div class="popup-text">
+      {{ popup()?.text }}
+    </div>
+    <button type="button" class="popup-close" (click)="closePopup()">Cerrar</button>
   </div>
 </div>
 
-<!-- Popup de error -->
-<dialog id="loginErrorDialog" (cancel)="closeDialog()">
-  <form method="dialog" class="dlg">
-    <h4>No se pudo iniciar sesión</h4>
-<p>{{ errorMsg }}</p>  <!-- antes: errorMsg() -->
-    <div class="dlg-actions">
-      <button class="btn-secondary" (click)="closeDialog()">Cerrar</button>
-      <a class="btn-link" routerLink="/register">Crear cuenta</a>
-    </div>
-  </form>
-</dialog>
+<!-- ===== MODAL CREAR ===== -->
+<div *ngIf="showModal()" class="overlay">
+  <div class="modal-card">
+    <h3>Crear Nuevo Ticket</h3>
+    <p class="muted">Llena toda la información y haz clic en enviar</p>
+
+    <form class="grid" [formGroup]="form" (ngSubmit)="submitTicket()">
+      <label>
+        <span>Tipo de Solicitud *</span>
+        <select formControlName="requestType">
+          <option>Reissue Request</option>
+          <option>Refund Request</option>
+          <option>Void Request</option>
+          <option>VIP Request</option>
+        </select>
+      </label>
+
+      <label>
+        <span>PNR</span>
+        <input formControlName="pnr" placeholder="02AU6FD" />
+      </label>
+
+      <label>
+        <span>Nombre del Pasajero</span>
+        <input formControlName="passenger" placeholder="Mark Anderson" />
+      </label>
+
+      <label>
+        <span>Número de Ticket</span>
+        <input formControlName="ticketNumber" placeholder="996502333736727" />
+      </label>
+
+      <label>
+        <span>Motivo de Reemisión</span>
+        <select formControlName="reissueReason">
+          <option>Voluntary Reissue</option>
+          <option>Involuntary Reissue</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Fecha de Cambio</span>
+        <input type="date" formControlName="changeDate" />
+      </label>
+
+      <label>
+        <span>Número de Vuelo</span>
+        <input formControlName="flightNo" placeholder="BG602" />
+      </label>
+
+      <label>
+        <span>Observaciones</span>
+        <input formControlName="remarks" placeholder="Escribe tus observaciones" />
+      </label>
+
+      <label>
+        <span>Prioridad</span>
+        <select formControlName="prioridad">
+          <option [value]="1">1 (Alta)</option>
+          <option [value]="2">2</option>
+          <option [value]="3">3 (Media)</option>
+          <option [value]="4">4</option>
+          <option [value]="5">5 (Baja)</option>
+        </select>
+      </label>
+
+      <div class="row-end">
+        <button class="btn" type="submit" [disabled]="loading() || form.invalid">
+          {{ loading() ? 'Enviando…' : 'Enviar Ticket' }}
+        </button>
+        <button type="button" class="ghost" (click)="cerrarModal()" style="margin-left:8px;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL EDITAR ===== -->
+<div *ngIf="showEdit()" class="overlay-edit">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h3>Editar Ticket</h3>
+    <p class="muted">Cambia el estado y la prioridad</p>
+
+    <form [formGroup]="editForm" (ngSubmit)="guardarEdicion()" class="grid">
+      <label>
+        <span>Estado</span>
+        <select formControlName="estado">
+          <option value="Abierto">Abierto</option>
+          <option value="EnProgreso">En Progreso</option>
+          <option value="Cerrado">Cerrado</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Prioridad</span>
+        <select formControlName="prioridad">
+          <option [value]="1">1 (Alta)</option>
+          <option [value]="2">2</option>
+          <option [value]="3">3 (Media)</option>
+          <option [value]="4">4</option>
+          <option [value]="5">5 (Baja)</option>
+        </select>
+      </label>
+
+      <div class="row-end">
+        <button class="btn" type="submit" [disabled]="loading() || editForm.invalid">
+          {{ loading() ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+        <button type="button" class="ghost" (click)="cerrarEditar()" style="margin-left:8px;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
