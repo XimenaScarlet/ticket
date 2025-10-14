@@ -1,4 +1,4 @@
-<!-- NUEVO: pill nav arriba -->
+<!-- ===================== NAV SUPERIOR (PillNav) ===================== -->
 <app-pill-nav
   [logo]="'assets/logo.svg'"
   [items]="navItems"
@@ -8,17 +8,7 @@
   [pillTextColor]="'#ffffff'">
 </app-pill-nav>
 
-<!-- lo que ya tenías abajo -->
-<header class="page-head centered">
-  <h2 class="title">Soporte de Tickets</h2>
-  <div class="actions-centered">
-    <a class="btn-primary" (click)="abrirModal()">Crear nuevo ticket</a>
-  </div>
-</header>
-<section class="filters-centered">
-  <input class="search" placeholder="Buscar" />
-</section>
-
+<!-- ===================== ENCABEZADO ===================== -->
 <header class="page-head centered">
   <h2 class="title">Soporte de Tickets</h2>
   <div class="actions-centered">
@@ -30,10 +20,10 @@
   <input class="search" placeholder="Buscar" />
 </section>
 
-<!-- errores -->
+<!-- ===================== MENSAJES DE ERROR ===================== -->
 <p class="error" *ngIf="error()">{{ error() }}</p>
 
-<!-- ===== contenido ===== -->
+<!-- ===================== CONTENIDO PRINCIPAL ===================== -->
 <ng-container *ngIf="!loading()">
   <!-- Lista con datos -->
   <div *ngIf="tickets()?.length; else emptyState" class="columns">
@@ -94,7 +84,7 @@
   </div>
 </ng-container>
 
-<!-- ===== Empty state (cuenta nueva) ===== -->
+<!-- ===================== EMPTY STATE ===================== -->
 <ng-template #emptyState>
   <section class="card empty">
     <h3>¡Bienvenida! 🎉</h3>
