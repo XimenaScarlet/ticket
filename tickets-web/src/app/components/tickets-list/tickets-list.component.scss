@@ -219,3 +219,55 @@
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
+/* Centrar el PillNav en su contenedor (no en toda la pantalla) */
+.pillnav-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 4px;
+  border-bottom: 1px solid var(--border, #e9e9ef);
+}
+
+/* Centrar el header en su propia sección */
+.page-head.centered {
+  text-align: center;
+  margin: 18px auto 8px;
+}
+.page-head .actions-centered {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Zona vacía: centra vertical/horizontal en SU área y con look translúcido */
+.empty-zone {
+  min-height: 48vh;                /* altura de su “parte” */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card.empty.glass {
+  background: rgba(255,255,255,0.08);   /* translúcido */
+  border: 1px dashed rgba(255,255,255,0.25);
+  backdrop-filter: blur(4px);
+  box-shadow: none;
+  text-align: center;
+  padding: 28px 22px;
+  max-width: 520px;
+  width: 92%;
+}
+
+/* Botón más abajo para el CTA del empty state */
+.card.empty.glass .spaced {
+  margin-top: 18px;   /* baja un poco el botón */
+}
+
+/* Opcional: quitar márgenes extra en columnas cuando no hay lista */
+.columns {
+  gap: 18px;
+}
+
+/* Por si el título y botón necesitan un poco más de aire */
+.title {
+  margin: 0;
+}

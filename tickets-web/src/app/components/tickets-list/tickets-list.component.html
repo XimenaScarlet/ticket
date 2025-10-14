@@ -1,14 +1,16 @@
-<!-- ===================== NAV SUPERIOR (PillNav) ===================== -->
-<app-pill-nav
-  [logo]="'assets/logo.svg'"
-  [items]="navItems"
-  [baseColor]="'#ffffff'"
-  [pillColor]="'#5b4df5'"
-  [hoveredPillTextColor]="'#ffffff'"
-  [pillTextColor]="'#ffffff'">
-</app-pill-nav>
+<!-- ===== NAV SUPERIOR (centrado) ===== -->
+<div class="pillnav-wrap">
+  <app-pill-nav
+    [logo]="'assets/logo.svg'"
+    [items]="navItems"
+    [baseColor]="'#ffffff'"
+    [pillColor]="'#5b4df5'"
+    [hoveredPillTextColor]="'#ffffff'"
+    [pillTextColor]="'#ffffff'">
+  </app-pill-nav>
+</div>
 
-<!-- ===================== ENCABEZADO ===================== -->
+<!-- ===== ENCABEZADO (centrado en su sección) ===== -->
 <header class="page-head centered">
   <h2 class="title">Soporte de Tickets</h2>
   <div class="actions-centered">
@@ -16,14 +18,12 @@
   </div>
 </header>
 
-<section class="filters-centered">
-  <input class="search" placeholder="Buscar" />
-</section>
+<!-- (se quitó la barra de búsqueda) -->
 
-<!-- ===================== MENSAJES DE ERROR ===================== -->
+<!-- ===== MENSAJES DE ERROR ===== -->
 <p class="error" *ngIf="error()">{{ error() }}</p>
 
-<!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+<!-- ===== CONTENIDO ===== -->
 <ng-container *ngIf="!loading()">
   <!-- Lista con datos -->
   <div *ngIf="tickets()?.length; else emptyState" class="columns">
@@ -84,16 +84,18 @@
   </div>
 </ng-container>
 
-<!-- ===================== EMPTY STATE ===================== -->
+<!-- ===== EMPTY STATE (transparente, centrado, botón más abajo) ===== -->
 <ng-template #emptyState>
-  <section class="card empty">
-    <h3>¡Bienvenida! 🎉</h3>
-    <p class="muted">Parece que tu cuenta es nueva y aún no tienes tickets.</p>
-    <button class="btn-primary" (click)="abrirModal()">Crear mi primer ticket</button>
+  <section class="empty-zone">
+    <div class="card empty glass">
+      <h3>¡Bienvenida! 🎉</h3>
+      <p class="muted">Parece que tu cuenta es nueva y aún no tienes tickets.</p>
+      <button class="btn-primary spaced" (click)="abrirModal()">Crear mi primer ticket</button>
+    </div>
   </section>
 </ng-template>
 
-<!-- ===================== POPUP ===================== -->
+<!-- ===== POPUP ===== -->
 <div *ngIf="popup()" class="popup-wrap" (click)="closePopup()">
   <div class="popup" (click)="$event.stopPropagation()">
     <div class="popup-icon" [class.ok]="popup()?.type==='success'" [class.err]="popup()?.type==='error'">
@@ -106,7 +108,7 @@
   </div>
 </div>
 
-<!-- ===================== MODAL CREAR ===================== -->
+<!-- ===== MODAL CREAR ===== -->
 <div *ngIf="showModal()" class="overlay">
   <div class="modal-card">
     <h3>Crear Nuevo Ticket</h3>
@@ -182,7 +184,7 @@
   </div>
 </div>
 
-<!-- ===================== MODAL EDITAR ===================== -->
+<!-- ===== MODAL EDITAR ===== -->
 <div *ngIf="showEdit()" class="overlay-edit">
   <div class="modal-card" (click)="$event.stopPropagation()">
     <h3>Editar Ticket</h3>
