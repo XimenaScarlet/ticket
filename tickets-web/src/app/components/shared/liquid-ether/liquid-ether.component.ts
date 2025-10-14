@@ -1,6 +1,12 @@
 // src/app/shared/liquid-ether/liquid-ether.component.ts
 import {
-  Component, ElementRef, Input, OnDestroy, AfterViewInit, ViewChild, ChangeDetectionStrategy
+  Component,
+  ElementRef,
+  Input,
+  OnDestroy,
+  AfterViewInit,
+  ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import * as THREE from 'three';
 
@@ -51,7 +57,7 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
   private velTexA!: THREE.WebGLRenderTarget;
   private velTexB!: THREE.WebGLRenderTarget;
 
-  private plane!: THREE.Mesh;
+  private plane!: THREE.Mesh<THREE.PlaneGeometry, THREE.RawShaderMaterial>;
   private palette!: THREE.DataTexture;
 
   private lastUserMove = performance.now();
@@ -79,7 +85,7 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
   private initThree() {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.autoClear = false;
-    this.renderer.setClearColor(0x000000, 0);                  // totalmente transparente
+    this.renderer.setClearColor(0x000000, 0); // totalmente transparente
     this.host.nativeElement.prepend(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
@@ -120,7 +126,8 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
         gl_Position = vec4(position, 1.0);
       }
     `;
-    // Sencillo "map" de velocidades a color con paleta (idéntica idea a tu color_frag)
+
+    // Sencillo "map" de velocidades a color con paleta
     const frag = `
       precision highp float;
       varying vec2 vUv;
@@ -164,14 +171,18 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
     }, { passive: true });
   }
 
+  /** Helper para uniforms (evita el warning TS4111) */
+  private uni(name: string) {
+    return (this.plane.material.uniforms as Record<string, THREE.IUniform>)[name];
+  }
+
   /** ====== Bucle ====== */
   private loop = () => {
     this.rafId = requestAnimationFrame(this.loop);
 
-    // Driver automático (como en tu autoDriver) cuando el usuario está inactivo
+    // Driver automático cuando el usuario está inactivo
     const idle = performance.now() - this.lastUserMove;
     if (this.autoDemo && idle > this.autoResumeDelay) {
-      // mueve el "mouse" ficticio
       const t = performance.now() * 0.001 * this.autoSpeed;
       this.autoPoint.set(Math.sin(t) * 0.8, Math.cos(t * 0.7) * 0.8);
       this.pointer.lerp(this.autoPoint, 0.05);
@@ -180,8 +191,7 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
     this.pointerDiff.subVectors(this.pointer, this.pointerOld);
     this.pointerOld.copy(this.pointer);
 
-    // “Simulación” ultra ligera: escribir un pequeño empuje en velTexB hacia velTexA
-    // (para no pegar aquí 1000 líneas de shaders, mantenemos un efecto visual fluido y performante)
+    // Paso de “advección” ligero
     this.advectionStep();
 
     // render final
@@ -189,16 +199,12 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
   };
 
   private advectionStep() {
-    // truco: animamos una textura de ruido desplazada por pointerDiff
-    // para generar un “campo” con zonas de mayor energía (similar a tu idea base)
-    // — suficiente para el look brillante que quieres.
-    // (si luego quieres tu pipeline 1:1, lo podemos portar con los mismos shaders)
     const t = performance.now() * 0.001;
     const shiftX = this.pointerDiff.x * this.mouseForce * 0.2;
     const shiftY = this.pointerDiff.y * this.mouseForce * 0.2;
 
-    // simple shader pass: dibujar un quad con offset (reusamos el material del plane)
-    (this.plane.material as THREE.RawShaderMaterial).uniforms.uVel.value = this.velTexA.texture;
+    // Actualizar uniform con acceso por índice:
+    this.uni('uVel').value = this.velTexA.texture;
 
     // ping-pong
     this.renderer.setRenderTarget(this.velTexB);
@@ -209,15 +215,15 @@ export class LiquidEtherComponent implements AfterViewInit, OnDestroy {
     this.velTexA = this.velTexB;
     this.velTexB = tmp;
 
-    // “agitar” un poco el color al ritmo del tiempo y del movimiento
-    this.palette.offset = new THREE.Vector2(
-      (this.palette.offset?.x || 0) + (shiftX + Math.sin(t) * 0.001),
-      (this.palette.offset?.y || 0) + (shiftY + Math.cos(t * 0.6) * 0.001)
-    );
+    // “agitar” un poco el color al ritmo del tiempo y del movimiento (offset existe en Texture)
+    this.palette.offset.x += (shiftX + Math.sin(t) * 0.001);
+    this.palette.offset.y += (shiftY + Math.cos(t * 0.6) * 0.001);
   }
 
   private render() {
-    (this.plane.material as THREE.RawShaderMaterial).uniforms.uVel.value = this.velTexA.texture;
+    // Actualizar uniform con acceso por índice:
+    this.uni('uVel').value = this.velTexA.texture;
+
     this.renderer.setRenderTarget(null);
     this.renderer.render(this.scene, this.camera);
   }
