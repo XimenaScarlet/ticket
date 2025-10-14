@@ -1,53 +1,39 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { RouterModule, Router } from '@angular/router';     // 👈
+import { Router } from '@angular/router';
 import { TicketsService } from '../../services/tickets.service';
-import { AuthService } from '../../services/auth.service';   // 👈
+import { AuthService } from '../../services/auth.service';
 import { Ticket } from '../../models/ticket.model';
 import { PillNavComponent, PillNavItem } from '../pill-nav/pill-nav.component';
 
 type UiEstado = 'Abierto' | 'EnProgreso' | 'Cerrado';
 type Popup = { type: 'success' | 'error'; text: string };
+
 @Component({
   standalone: true,
   selector: 'app-tickets-list',
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    RouterLink,
-    PillNavComponent, // ⬅️ AGREGA AQUÍ
+    PillNavComponent,      // ⬅️ Componente de la pill nav
   ],
   templateUrl: './tickets-list.component.html',
   styleUrls: ['./tickets-list.component.scss'],
 })
-export class TicketsListComponent {
-  // ...tu lógica actual
-
-  navItems: PillNavItem[] = [
-    { label: 'Soporte', href: '/tickets' },
-    { label: 'Viejos tickets', href: '/tickets/old' },
-    { label: 'Agentes', href: '/agents' },
-    { label: 'Configuración', href: '/settings' },
-  ];
-}
-@Component({
-  selector: 'app-tickets-list',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule], // 👈
-  templateUrl: './tickets-list.component.html',
-  styleUrls: ['./tickets-list.component.scss'],
-})
 export class TicketsListComponent implements OnInit {
-  private svc   = inject<TicketsService>(TicketsService);
-  private fb    = inject(FormBuilder);
-  private auth  = inject(AuthService);   // 👈
-  private router= inject(Router);        // 👈                            // 👈
+  // DI
+  private svc    = inject(TicketsService);
+  private fb     = inject(FormBuilder);
+  private auth   = inject(AuthService);
+  private router = inject(Router);
 
+  // Estado UI
   loading = signal(false);
   error   = signal<string | null>(null);
   tickets = signal<Ticket[]>([]);
 
+  // Popup
   popup = signal<Popup | null>(null);
   private popupTimer: any;
   closePopup() { this.popup.set(null); clearTimeout(this.popupTimer); }
@@ -57,6 +43,7 @@ export class TicketsListComponent implements OnInit {
     this.popupTimer = setTimeout(() => this.closePopup(), 2600);
   }
 
+  // Modal crear
   showModal = signal(false);
   form = this.fb.group({
     requestType: ['Reissue Request', Validators.required],
@@ -70,12 +57,21 @@ export class TicketsListComponent implements OnInit {
     prioridad: [3, [Validators.min(1), Validators.max(5)] as any],
   });
 
+  // Modal editar
   showEdit = signal(false);
   editingId: number | null = null;
   editForm = this.fb.group({
     estado: <UiEstado>'Abierto',
     prioridad: [3, [Validators.min(1), Validators.max(5)] as any],
   });
+
+  // Items para la pill nav superior
+  navItems: PillNavItem[] = [
+    { label: 'Soporte',        href: '/tickets' },
+    { label: 'Viejos tickets', href: '/tickets/old' },
+    { label: 'Agentes',        href: '/agents' },
+    { label: 'Configuración',  href: '/settings' },
+  ];
 
   ngOnInit(): void { this.load(); }
 
@@ -84,13 +80,17 @@ export class TicketsListComponent implements OnInit {
       this.loading.set(true);
       const data = await this.svc.getAll();
       this.tickets.set(
-        [...data].sort((a,b) => new Date(b.creadoEn).getTime() - new Date(a.creadoEn).getTime())
+        [...data].sort((a, b) =>
+          new Date(b.creadoEn).getTime() - new Date(a.creadoEn).getTime()
+        )
       );
     } catch (e) {
       console.error(e);
       this.error.set('No se pudo cargar el historial.');
       this.showPopup({ type: 'error', text: 'No se pudo cargar el historial.' });
-    } finally { this.loading.set(false); }
+    } finally {
+      this.loading.set(false);
+    }
   }
 
   abrirModal()  { this.showModal.set(true); }
@@ -117,16 +117,28 @@ export class TicketsListComponent implements OnInit {
     try {
       await this.svc.create(body);
       this.form.reset({
-        requestType: 'Reissue Request', pnr: '', passenger: '', ticketNumber: '',
-        reissueReason: 'Voluntary Reissue', changeDate: '', flightNo: '', remarks: '', prioridad: 3,
+        requestType: 'Reissue Request',
+        pnr: '',
+        passenger: '',
+        ticketNumber: '',
+        reissueReason: 'Voluntary Reissue',
+        changeDate: '',
+        flightNo: '',
+        remarks: '',
+        prioridad: 3,
       });
       await this.load();
       this.cerrarModal();
       this.showPopup({ type: 'success', text: 'Ticket creado' });
     } catch (e: any) {
       console.error(e);
-      this.showPopup({ type: 'error', text: e?.status===401 ? 'Sesión vencida.' : 'No se pudo crear.' });
-    } finally { this.loading.set(false); }
+      this.showPopup({
+        type: 'error',
+        text: e?.status === 401 ? 'Sesión vencida.' : 'No se pudo crear.',
+      });
+    } finally {
+      this.loading.set(false);
+    }
   }
 
   abrirEditar(t: Ticket) {
@@ -137,7 +149,11 @@ export class TicketsListComponent implements OnInit {
     });
     this.showEdit.set(true);
   }
-  cerrarEditar() { this.showEdit.set(false); this.editingId = null; }
+
+  cerrarEditar() {
+    this.showEdit.set(false);
+    this.editingId = null;
+  }
 
   async guardarEdicion() {
     if (!this.editingId || this.editForm.invalid) return;
@@ -154,7 +170,9 @@ export class TicketsListComponent implements OnInit {
     } catch (e) {
       console.error(e);
       this.showPopup({ type: 'error', text: 'No se pudo actualizar.' });
-    } finally { this.loading.set(false); }
+    } finally {
+      this.loading.set(false);
+    }
   }
 
   badgeClass(estado: UiEstado | string) {
@@ -165,15 +183,8 @@ export class TicketsListComponent implements OnInit {
     return 'badge';
   }
 
- logout() {
+  logout() {
     this.auth.logout();
     this.router.navigate(['/login']);
   }
-  navItems = [
-  { label: 'Soporte',       href: '/tickets' },
-  { label: 'Viejos tickets',href: '/tickets/old' },
-  { label: 'Agentes',       href: '/agents' },
-  { label: 'Configuración', href: '/settings' },
-];
-
 }
